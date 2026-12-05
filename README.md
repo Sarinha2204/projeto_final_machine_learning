@@ -89,3 +89,24 @@ criando o requeriments para que não precisem baixar novamente:
 para instalar os requerimentos;
 
 - pip install -r requirements.txt
+
+## Tabela de Decisões de Pré-processamento
+
+| Coluna | Tipo | Achado na EDA | Decisão | Onde |
+| :--- | :--- | :--- | :--- | :--- |
+| `Student_ID` | ID | Um identificador único por aluno, sem valor preditivo | Remover | `limpar(df)` |
+| `Overall_Impact` | Alvo (nominal) | 3 classes desbalanceadas (81,8% Beneficial, 14,5% Neutral, 3,7% Negative) | Separar como `y` e aplicar `stratify=y` | antes do split |
+| `Daily_Usage_Hours` | Numérica | Escala em horas; forte relação positiva com impacto negativo | Mediana + `StandardScaler` | pipeline |
+| `Mental_Health_Index` | Numérica | Faixa de 32 a 98 (compatível com WHO-5); principal preditor positivo | Mediana + `StandardScaler` | pipeline |
+| `Perceived_Stress_Score` | Numérica | Faixa de 0 a 40 (compatível com PSS-10); possui < 2% de valores nulos | Mediana + `StandardScaler` | pipeline |
+| `Academic_Performance_GPA` | Numérica | Escala de 0.0 a 4.0 (muito menor que os índices psicológicos) | Mediana + `StandardScaler` | pipeline |
+| `Sleep_Duration_Hours` | Numérica | Escala em horas; correlação inversa com uso diário e estresse | Mediana + `StandardScaler` | pipeline |
+| `Sleep_Quality_Score` | Numérica / Ordinal | Escala discreta de 1 a 5 preservando ordem natural | Mediana + `StandardScaler` | pipeline |
+| `Age` | Numérica | Faixa etária concentrada; sem colinearidade alta ($|r| < 0.90$) | Mediana + `StandardScaler` (mantida na E2) | pipeline |
+| `Weekend_Extra_Hours` | Numérica | Escala em horas; sem redundância extrema ($|r| < 0.90$) | Mediana + `StandardScaler` (mantida na E2) | pipeline |
+| `Primary_Platform` | Nominal | Variação clara de impacto negativo entre plataformas | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
+| `Gender` | Nominal | Categorias sem ordem intrínseca | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
+| `Academic_Level` | Nominal / Ordinal | Níveis de ensino (High School, Undergraduate, Postgraduate) | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
+| `Device_Type` | Nominal | Tipos de dispositivo de acesso sem ordem natural | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
+| `Late_Night_Usage` | Booleana / Nominal | Indicador binário de uso noturno | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
+| `Social_Comparison_Frequency` | Ordinal / Nominal | Frequência de comparação social em 5 níveis | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
