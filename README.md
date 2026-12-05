@@ -110,3 +110,55 @@ para instalar os requerimentos;
 | `Device_Type` | Nominal | Tipos de dispositivo de acesso sem ordem natural | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
 | `Late_Night_Usage` | Booleana / Nominal | Indicador binário de uso noturno | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
 | `Social_Comparison_Frequency` | Ordinal / Nominal | Frequência de comparação social em 5 níveis | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
+
+
+# Impacto das Redes Sociais na Vida Estudantil — Projeto Final de Machine Learning
+
+Modelo preditivo multiclasse desenvolvido para estimar o impacto geral do uso de redes sociais (`Beneficial`, `Neutral` ou `Negative`) na rotina, saúde mental e desempenho acadêmico de estudantes, acompanhado de API REST e interface interativa para triagem preventiva.
+
+---
+
+## Estrutura do Repositório
+
+```text
+├── app/
+│   ├── main.py                  # Backend FastAPI + integração com pipeline.joblib
+│   └── static/                  # Interface web (questionário WHO-5 e PSS-10)
+├── data/
+│   ├── raw/                     # Dataset original (Social_media_impact_on_life.csv)
+│   └── models/
+│       ├── pipeline.joblib      # Pipeline completo treinado (pré-processador + modelo)
+│       └── modelo.json          # Metadados, hiperparâmetros e métricas finais
+├── notebooks/
+│   ├── 01_eda_processamento.ipynb     # Entrega 2: EDA, limpeza, pipeline e teste de sanidade
+│   └── 02_modelagem_validacao.ipynb   # Entrega 3: Seleção de features, CV, GridSearch e exportação
+├── requirements.txt
+└── README.md
+```
+
+
+## Modelagem e Resultados
+Seleção de Features: 
+
+A validação cruzada estratificada (StratifiedKFold, 5 folds) demonstrou que o subconjunto reduzido de 7 variáveis (Daily_Usage_Hours, Mental_Health_Index, Perceived_Stress_Score, Academic_Performance_GPA, Sleep_Duration_Hours, Sleep_Quality_Score e Primary_Platform) elimina ruído e supera o modelo completo com 14 variáveis.
+
+Comparativo de Algoritmos (Mesma Régua — F1-Macro):
+
+- Gradient Boosting: 0.9527 ± 0.0184 (Modelo Vencedor)
+- Regressão Logística (balanced): 0.9346 ± 0.0128
+- SVM (balanced): 0.9308 ± 0.0162
+- Árvore de Decisão (max_depth=6): 0.8731 ± 0.0239
+- Baseline (DummyClassifier): 0.3000 ± 0.0002
+
+Após ajuste fino via GridSearchCV no treino, o modelo atingiu 97,8% de acurácia global e 94,0% de recall na classe crítica (Negative), sem nenhum erro extremo entre Beneficial e Negative.
+
+## Como Executar o Projeto
+1. Instalar dependências
+
+`pip install -r requirements.txt`
+
+2. Iniciar a API e Interface Web
+
+`uvicorn app.main:app --reload`
+
+Acesse no navegador: http://127.0.0.1:8000 (interface interativa) ou http://127.0.0.1:8000/docs (documentação Swagger da API).

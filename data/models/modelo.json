@@ -1,0 +1,28 @@
+{
+    "modelo_vencedor": "GradientBoostingClassifier",
+    "melhores_hiperparametros": {
+        "modelo__learning_rate": 0.1,
+        "modelo__max_depth": 3,
+        "modelo__n_estimators": 100
+    },
+    "metrica_principal": "f1_macro",
+    "f1_macro_validacao_cv": 0.9527,
+    "f1_macro_teste": 0.9474,
+    "features_numericas": [
+        "Daily_Usage_Hours",
+        "Mental_Health_Index",
+        "Perceived_Stress_Score",
+        "Academic_Performance_GPA",
+        "Sleep_Duration_Hours",
+        "Sleep_Quality_Score"
+    ],
+    "features_categoricas": [
+        "Primary_Platform"
+    ],
+    "classes": [
+        "Beneficial",
+        "Neutral",
+        "Negative"
+    ],
+    "data_treinamento": "2026-12-05 18:57:51"
+}
