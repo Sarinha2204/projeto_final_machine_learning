@@ -3,369 +3,409 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseMind | Diagnóstico de Impacto Digital</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Avaliação de Impacto das Redes Sociais</title>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .glass {
-      background: rgba(17, 24, 39, 0.78);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
     }
-    .radio-pill input:checked + label {
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-      color: #ffffff;
-      border-color: #818cf8;
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
-      transform: translateY(-1px);
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 880px; margin: 0 auto; }
+    header {
+      background: var(--card); padding: 24px; border-radius: 12px;
+      border-left: 6px solid var(--primary); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
     }
-    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    header h1 { margin: 0 0 8px; font-size: 1.5rem; color: var(--primary); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .badge-modelo {
+      display: inline-block; margin-top: 12px; padding: 5px 12px;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 20px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .card {
+      background: var(--card); padding: 24px; border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); margin-bottom: 20px;
+    }
+    .sec-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px; margin: 26px 0 12px;
+    }
+    .sec-header:first-child { margin-top: 0; }
+    .sec-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin: 0; }
+    .score-pill {
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); padding: 4px 12px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+    }
+    .row-item {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;
+    }
+    .row-item:last-child { border-bottom: none; }
+    .row-label { font-size: 0.92rem; font-weight: 500; color: var(--text); flex: 1; }
+    .req {
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 3px;
+      vertical-align: super;
+    }
+    .row-sub { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    .row-control { width: 235px; flex-shrink: 0; }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.9rem; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+    button {
+      width: 100%; padding: 14px; background: var(--primary); color: #fff;
+      border: none; border-radius: 8px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; margin-top: 24px; transition: background 0.2s;
+    }
+    button:hover { background: var(--primary-hover); }
+    #resultado { display: none; }
+    .res-header { padding: 18px; border-radius: 8px; color: #fff; margin-bottom: 16px; }
+    .res-success { background: var(--success); }
+    .res-warning { background: var(--warning); }
+    .res-danger { background: var(--danger); }
+    .bar-wrap { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    .bar-bg { background: #e2e8f0; height: 12px; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); transition: width 0.4s ease; }
+    .erro-box { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-top: 12px; display: none; }
+    @media (max-width: 640px) {
+      .row-item { flex-direction: column; align-items: stretch; gap: 6px; }
+      .row-control { width: 100%; }
+      .sec-header { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950 via-slate-950 to-slate-950 py-10 px-4">
-
-  <div class="max-w-3xl mx-auto">
-    <!-- Cabeçalho -->
-    <header class="text-center mb-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-3">
-        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-        Machine Learning & Psicometria
-      </div>
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-100 to-indigo-300 bg-clip-text text-transparent">
-        Impacto das Redes Sociais na Vida Acadêmica
-      </h1>
-      <p class="text-slate-400 mt-2 text-sm md:text-base max-w-xl mx-auto">
-        Avaliação preditiva integrando hábitos de uso, sono, desempenho acadêmico e escalas clínicas validadas (WHO-5 e PSS-10).
-      </p>
+<body>
+  <div class="container">
+    <header>
+      <h1>Avaliação de Impacto das Redes Sociais na Rotina Estudantil</h1>
+      <p>Responda a todos os campos obrigatórios (<span style="color:var(--danger);font-weight:700;">*</span>) para estimar o impacto geral no seu bem-estar e desempenho.</p>
+      <div class="badge-modelo" id="badge-meta">Carregando metadados do modelo...</div>
     </header>
 
-    <!-- Barra de Progresso -->
-    <div id="progress-container" class="mb-6">
-      <div class="flex justify-between text-xs font-semibold text-slate-400 mb-2 px-1">
-        <span id="step-label-1" class="text-indigo-400">1. Hábitos & Sono</span>
-        <span id="step-label-2">2. Bem-Estar (WHO-5)</span>
-        <span id="step-label-3">3. Estresse (PSS-10)</span>
+    <form id="form-predicao" class="card">
+      <!-- TÓPICO 1 -->
+      <div class="sec-header">
+        <h2 class="sec-title">1. Hábitos de Uso, Sono e Desempenho Acadêmico</h2>
       </div>
-      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-500" style="width: 33.33%"></div>
+
+      <div class="row-item">
+        <div class="row-label">
+          Qual rede social você mais usa no dia a dia?<span class="req">*</span>
+          <span class="row-sub">Plataforma onde passa a maior parte do tempo</span>
+        </div>
+        <div class="row-control">
+          <select id="Primary_Platform" required>
+            <option value="" selected disabled>Selecione...</option>
+            <option value="Instagram">Instagram</option>
+            <option value="TikTok">TikTok</option>
+            <option value="YouTube">YouTube</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Twitter">Twitter / X</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Snapchat">Snapchat</option>
+          </select>
+        </div>
       </div>
+
+      <div class="row-item">
+        <div class="row-label">
+          Quantas horas por dia você usa redes sociais?<span class="req">*</span>
+          <span class="row-sub">Média diária total (entre 0 e 24 horas)</span>
+        </div>
+        <div class="row-control">
+          <input type="number" id="Daily_Usage_Hours" step="0.5" min="0" max="24" placeholder="Ex: 4.0" required />
+        </div>
+      </div>
+
+      <div class="row-item">
+        <div class="row-label">
+          Quantas horas você costuma dormir por noite?<span class="req">*</span>
+          <span class="row-sub">Média de sono noturno (entre 0 e 24 horas)</span>
+        </div>
+        <div class="row-control">
+          <input type="number" id="Sleep_Duration_Hours" step="0.5" min="0" max="24" placeholder="Ex: 7.0" required />
+        </div>
+      </div>
+
+      <div class="row-item">
+        <div class="row-label">
+          Como você avalia a qualidade do seu sono?<span class="req">*</span>
+          <span class="row-sub">Escala subjetiva de 1 (muito ruim) a 5 (excelente)</span>
+        </div>
+        <div class="row-control">
+          <select id="Sleep_Quality_Score" required>
+            <option value="" selected disabled>Selecione...</option>
+            <option value="1">1 — Muito ruim</option>
+            <option value="2">2 — Ruim</option>
+            <option value="3">3 — Regular</option>
+            <option value="4">4 — Boa</option>
+            <option value="5">5 — Excelente</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-item">
+        <div class="row-label">
+          Qual é a sua média geral de notas (0 a 10)?<span class="req">*</span>
+          <span class="row-sub">Equivalente GPA convertido: <strong id="gpa_preview">—</strong> (escala 0.0 a 4.0)</span>
+        </div>
+        <div class="row-control">
+          <input type="number" id="nota_br" step="0.1" min="0" max="10" placeholder="Ex: 8.0" oninput="converterGPA()" required />
+          <input type="hidden" id="Academic_Performance_GPA" value="" />
+        </div>
+      </div>
+
+      <!-- TÓPICO 2 -->
+      <div class="sec-header">
+        <h2 class="sec-title">2. Questionário de Bem-Estar (WHO-5) — Calcula automaticamente o índice de 0 a 100</h2>
+        <span class="score-pill">Índice WHO-5: <span id="who5_display">—</span> / 100</span>
+      </div>
+      <input type="hidden" id="Mental_Health_Index" value="" />
+      <div id="who5-container"></div>
+
+      <!-- TÓPICO 3 -->
+      <div class="sec-header">
+        <h2 class="sec-title">3. Questionário de Estresse Percebido (PSS-10) — Calcula automaticamente o escore de 0 a 40</h2>
+        <span class="score-pill">Escore PSS-10: <span id="pss10_display">—</span> / 40</span>
+      </div>
+      <input type="hidden" id="Perceived_Stress_Score" value="" />
+      <div id="pss10-container"></div>
+
+      <button type="submit">Calcular Impacto das Redes Sociais</button>
+      <div class="erro-box" id="erro-box"></div>
+    </form>
+
+    <div class="card" id="resultado">
+      <div class="res-header" id="res-banner">
+        <h2 style="margin:0 0 6px;" id="res-titulo"></h2>
+        <p style="margin:0; font-size:0.95rem;" id="res-descricao"></p>
+      </div>
+      <h3 style="margin-top:0; font-size:1rem; color:var(--primary);">Probabilidades Estimadas pelo Modelo</h3>
+      <div id="barras-prob"></div>
+      <p class="row-sub" style="margin-top:12px;">
+        Nota: Ferramenta de triagem preventiva educacional. Não substitui avaliação psicológica ou médica profissional.
+      </p>
     </div>
-
-    <!-- Card Principal -->
-    <main class="glass rounded-3xl p-6 md:p-10 shadow-2xl">
-      <form id="quiz-form" onsubmit="event.preventDefault();">
-
-        <!-- ETAPA 1: HÁBITOS DIGITAIS E ACADÊMICOS -->
-        <section id="step-1" class="fade-in space-y-6">
-          <div>
-            <h2 class="text-xl font-bold text-white">Hábitos Digitais, Sono e Desempenho</h2>
-            <p class="text-sm text-slate-400">Informe sua rotina média durante o semestre letivo.</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Rede Social Principal -->
-            <div>
-              <label class="block text-sm font-medium text-slate-300 mb-2">Plataforma Principal</label>
-              <select id="primary_platform" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
-                <option value="Instagram">Instagram</option>
-                <option value="TikTok">TikTok</option>
-                <option value="YouTube">YouTube</option>
-                <option value="WhatsApp">WhatsApp</option>
-                <option value="Twitter/X">Twitter / X</option>
-                <option value="Facebook">Facebook</option>
-                <option value="LinkedIn">LinkedIn</option>
-              </select>
-            </div>
-
-            <!-- Desempenho Acadêmico (GPA 0 a 4.0) -->
-            <div>
-              <label class="block text-sm font-medium text-slate-300 mb-2">
-                Média Acadêmica (CR / GPA: 0.0 a 4.0)
-                <span class="text-xs text-slate-500 block">Ex.: Nota 8.0 no Brasil equivale a ~3.2</span>
-              </label>
-              <input type="number" id="academic_gpa" step="0.1" min="0" max="4" value="3.2" required
-                class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500" />
-            </div>
-
-            <!-- Uso Diário -->
-            <div class="bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
-              <div class="flex justify-between mb-2">
-                <label class="text-sm font-medium text-slate-300">Uso diário de redes sociais</label>
-                <span id="val_usage" class="text-sm font-bold text-indigo-400">3.5 h/dia</span>
-              </div>
-              <input type="range" id="daily_usage_hours" min="0.5" max="14" step="0.5" value="3.5"
-                oninput="document.getElementById('val_usage').innerText = this.value + ' h/dia'"
-                class="w-full accent-indigo-500 cursor-pointer" />
-            </div>
-
-            <!-- Duração do Sono -->
-            <div class="bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
-              <div class="flex justify-between mb-2">
-                <label class="text-sm font-medium text-slate-300">Horas de sono por noite</label>
-                <span id="val_sleep" class="text-sm font-bold text-indigo-400">7.0 h</span>
-              </div>
-              <input type="range" id="sleep_duration_hours" min="3" max="12" step="0.5" value="7.0"
-                oninput="document.getElementById('val_sleep').innerText = this.value + ' h'"
-                class="w-full accent-indigo-500 cursor-pointer" />
-            </div>
-          </div>
-
-          <!-- Qualidade do Sono (1 a 5) -->
-          <div>
-            <label class="block text-sm font-medium text-slate-300 mb-3">Qualidade percebida do seu sono (1 = Péssima, 5 = Excelente)</label>
-            <div class="grid grid-cols-5 gap-2">
-              <div class="radio-pill"><input type="radio" name="sleep_quality" id="sq1" value="1" class="hidden"><label for="sq1" class="block text-center py-3 rounded-xl border border-slate-700 bg-slate-900/70 cursor-pointer text-sm font-semibold transition">1 · Péssima</label></div>
-              <div class="radio-pill"><input type="radio" name="sleep_quality" id="sq2" value="2" class="hidden"><label for="sq2" class="block text-center py-3 rounded-xl border border-slate-700 bg-slate-900/70 cursor-pointer text-sm font-semibold transition">2 · Ruim</label></div>
-              <div class="radio-pill"><input type="radio" name="sleep_quality" id="sq3" value="3" class="hidden" checked><label for="sq3" class="block text-center py-3 rounded-xl border border-slate-700 bg-slate-900/70 cursor-pointer text-sm font-semibold transition">3 · Regular</label></div>
-              <div class="radio-pill"><input type="radio" name="sleep_quality" id="sq4" value="4" class="hidden"><label for="sq4" class="block text-center py-3 rounded-xl border border-slate-700 bg-slate-900/70 cursor-pointer text-sm font-semibold transition">4 · Boa</label></div>
-              <div class="radio-pill"><input type="radio" name="sleep_quality" id="sq5" value="5" class="hidden"><label for="sq5" class="block text-center py-3 rounded-xl border border-slate-700 bg-slate-900/70 cursor-pointer text-sm font-semibold transition">5 · Ótima</label></div>
-            </div>
-          </div>
-
-          <div class="flex justify-end pt-4">
-            <button type="button" onclick="irParaEtapa(2)"
-              class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-lg shadow-indigo-500/25">
-              Próxima Etapa: Bem-Estar (WHO-5) →
-            </button>
-          </div>
-        </section>
-
-        <!-- ETAPA 2: QUESTIONÁRIO WHO-5 -->
-        <section id="step-2" class="hidden fade-in space-y-6">
-          <div>
-            <h2 class="text-xl font-bold text-white">Índice de Bem-Estar (WHO-5)</h2>
-            <p class="text-sm text-slate-400">Nas <strong>últimas duas semanas</strong>, com que frequência você se sentiu assim?</p>
-          </div>
-
-          <div id="who5-container" class="space-y-5"></div>
-
-          <div class="flex justify-between pt-4">
-            <button type="button" onclick="irParaEtapa(1)" class="px-5 py-3 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 font-medium transition">
-              ← Voltar
-            </button>
-            <button type="button" onclick="irParaEtapa(3)" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-lg shadow-indigo-500/25">
-              Próxima Etapa: Estresse (PSS-10) →
-            </button>
-          </div>
-        </section>
-
-        <!-- ETAPA 3: QUESTIONÁRIO PSS-10 -->
-        <section id="step-3" class="hidden fade-in space-y-6">
-          <div>
-            <h2 class="text-xl font-bold text-white">Escala de Estresse Percebido (PSS-10)</h2>
-            <p class="text-sm text-slate-400">No <strong>último mês</strong>, com que frequência você passou pelas situações abaixo?</p>
-          </div>
-
-          <div id="pss10-container" class="space-y-5 max-h-[52vh] overflow-y-auto pr-2"></div>
-
-          <div class="flex justify-between pt-4 border-t border-slate-800">
-            <button type="button" onclick="irParaEtapa(2)" class="px-5 py-3 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 font-medium transition">
-              ← Voltar
-            </button>
-            <button type="button" id="btn-submit" onclick="enviarAvaliacao()"
-              class="px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold transition shadow-lg shadow-purple-500/30">
-              Gerar Diagnóstico IA ✨
-            </button>
-          </div>
-        </section>
-      </form>
-
-      <!-- TELA DE RESULTADO -->
-      <section id="result-section" class="hidden fade-in space-y-6">
-        <div id="result-banner" class="p-6 rounded-2xl border text-center">
-          <span class="text-xs font-bold uppercase tracking-widest opacity-80">Classificação do Modelo Preditivo</span>
-          <h2 id="result-title" class="text-3xl font-extrabold mt-1"></h2>
-          <p id="result-desc" class="text-sm mt-2 opacity-90 max-w-lg mx-auto"></p>
-        </div>
-
-        <!-- Cards das Métricas Calculadas -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-900/70 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400 uppercase font-semibold">Índice WHO-5 (Saúde Mental)</span>
-            <div class="flex items-end gap-2 mt-1">
-              <span id="score-who5" class="text-3xl font-extrabold text-indigo-400">--</span>
-              <span class="text-sm text-slate-500 mb-1">/ 100 pontos</span>
-            </div>
-            <p class="text-xs text-slate-400 mt-1">Quanto maior, melhor o bem-estar subjetivo.</p>
-          </div>
-
-          <div class="bg-slate-900/70 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400 uppercase font-semibold">Escala PSS-10 (Estresse Percebido)</span>
-            <div class="flex items-end gap-2 mt-1">
-              <span id="score-pss10" class="text-3xl font-extrabold text-purple-400">--</span>
-              <span class="text-sm text-slate-500 mb-1">/ 40 pontos</span>
-            </div>
-            <p class="text-xs text-slate-400 mt-1">Quanto menor, menor a sobrecarga psicológica.</p>
-          </div>
-        </div>
-
-        <!-- Barras de Probabilidade do Modelo -->
-        <div class="bg-slate-900/70 border border-slate-800 p-5 rounded-2xl space-y-3">
-          <h3 class="text-sm font-bold text-slate-200">Confiança do Algoritmo por Classe</h3>
-          <div id="prob-bars" class="space-y-3"></div>
-        </div>
-
-        <div class="text-center pt-2">
-          <button type="button" onclick="location.reload()"
-            class="px-6 py-3 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 text-sm font-semibold transition">
-            ↻ Realizar Nova Avaliação
-          </button>
-        </div>
-      </section>
-    </main>
   </div>
 
   <script>
-    const perguntasWHO5 = [
-      "1. Tenho me sentido alegre e de bom humor",
-      "2. Tenho me sentido calmo(a) e relaxado(a)",
-      "3. Tenho me sentido ativo(a) e vigoroso(a)",
-      "4. Acordei me sentindo descansado(a) e revigorado(a)",
-      "5. Meu dia a dia tem sido cheio de coisas que me interessam"
+    const PERGUNTAS_WHO5 = [
+      "1. Tenho me sentido alegre e de bom humor:",
+      "2. Tenho me sentido calmo(a) e relaxado(a):",
+      "3. Tenho me sentido ativo(a) e com energia:",
+      "4. Tenho acordado me sentindo descansado(a):",
+      "5. Meu dia a dia tem sido cheio de coisas que me interessam:"
     ];
-    const opcoesWHO5 = ["Nunca (0)", "Às vezes (1)", "Menos da metade (2)", "Mais da metade (3)", "Maior parte (4)", "Tempo todo (5)"];
 
-    const perguntasPSS10 = [
-      "1. Ficou triste ou chateado(a) por causa de algo que aconteceu inesperadamente?",
-      "2. Sentiu que foi incapaz de controlar coisas importantes na sua vida?",
-      "3. Sentiu-se nervoso(a) e estressado(a)?",
-      "4. Sentiu-se confiante na sua habilidade de resolver problemas pessoais?",
-      "5. Sentiu que as coisas estavam acontecendo de acordo com a sua vontade?",
-      "6. Achou que não conseguiria lidar com todas as coisas que tinha que fazer?",
-      "7. Conseguiu controlar as irritações na sua vida?",
-      "8. Sentiu que todos os aspectos da sua vida estavam sob controle?",
-      "9. Ficou bravo(a) porque as coisas que aconteceram estavam fora do seu controle?",
-      "10. Sentiu que os problemas se acumularam tanto que você não conseguiria resolvê-los?"
+    const PERGUNTAS_PSS10 = [
+      { texto: "1. Ficou chateado(a) por causa de algo inesperado?", inv: false },
+      { texto: "2. Sentiu-se incapaz de controlar coisas importantes na vida?", inv: false },
+      { texto: "3. Sentiu-se nervoso(a) e estressado(a)?", inv: false },
+      { texto: "4. Sentiu-se confiante na capacidade de resolver problemas pessoais?", inv: true },
+      { texto: "5. Sentiu que as coisas estavam acontecendo do seu jeito?", inv: true },
+      { texto: "6. Achou que não conseguiria dar conta de tudo que tinha que fazer?", inv: false },
+      { texto: "7. Conseguiu controlar irritações na sua vida?", inv: true },
+      { texto: "8. Sentiu que estava no controle das situações?", inv: true },
+      { texto: "9. Ficou irritado(a) com coisas fora do seu controle?", inv: false },
+      { texto: "10. Sentiu que as dificuldades se acumularam a ponto de não superar?", inv: false }
     ];
-    const opcoesPSS10 = ["Nunca (0)", "Quase nunca (1)", "Às vezes (2)", "Pouco frequente (3)", "Muito frequente (4)"];
 
-    function renderizarEscala(containerId, perguntas, opcoes, prefixo, valorPadrao) {
-      const container = document.getElementById(containerId);
-      perguntas.forEach((texto, qIdx) => {
-        const div = document.createElement("div");
-        div.className = "bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80";
-        let radiosHtml = `<div class="grid grid-cols-2 sm:grid-cols-${opcoes.length} gap-2 mt-3">`;
-        opcoes.forEach((op, val) => {
-          const id = `${prefixo}_${qIdx}_${val}`;
-          const checked = val === valorPadrao ? "checked" : "";
-          radiosHtml += `
-            <div class="radio-pill">
-              <input type="radio" name="${prefixo}_${qIdx}" id="${id}" value="${val}" class="hidden" ${checked}>
-              <label for="${id}" class="block text-center py-2 px-1 rounded-lg border border-slate-700/80 bg-slate-950/60 cursor-pointer text-xs font-medium text-slate-300 transition">
-                ${op}
-              </label>
-            </div>`;
-        });
-        radiosHtml += `</div>`;
-        div.innerHTML = `<p class="text-sm font-medium text-slate-200">${texto}</p>${radiosHtml}`;
-        container.appendChild(div);
-      });
-    }
-
-    renderizarEscala("who5-container", perguntasWHO5, opcoesWHO5, "who5", 3);
-    renderizarEscala("pss10-container", perguntasPSS10, opcoesPSS10, "pss10", 2);
-
-    function irParaEtapa(num) {
-      [1, 2, 3].forEach(i => {
-        document.getElementById(`step-${i}`).classList.add("hidden");
-        document.getElementById(`step-label-${i}`).classList.remove("text-indigo-400");
-      });
-      document.getElementById(`step-${num}`).classList.remove("hidden");
-      document.getElementById(`step-label-${num}`).classList.add("text-indigo-400");
-      document.getElementById("progress-bar").style.width = `${(num / 3) * 100}%`;
-    }
-
-    async function enviarAvaliacao() {
-      const btn = document.getElementById("btn-submit");
-      btn.innerText = "Analisando perfil...";
-      btn.disabled = true;
-
-      const who5 = perguntasWHO5.map((_, i) => parseInt(document.querySelector(`input[name="who5_${i}"]:checked`).value));
-      const pss10 = perguntasPSS10.map((_, i) => parseInt(document.querySelector(`input[name="pss10_${i}"]:checked`).value));
-
-      const payload = {
-        daily_usage_hours: parseFloat(document.getElementById("daily_usage_hours").value),
-        academic_gpa: parseFloat(document.getElementById("academic_gpa").value),
-        sleep_duration_hours: parseFloat(document.getElementById("sleep_duration_hours").value),
-        sleep_quality_score: parseInt(document.querySelector('input[name="sleep_quality"]:checked').value),
-        primary_platform: document.getElementById("primary_platform").value,
-        respostas_who5: who5,
-        respostas_pss10: pss10
-      };
-
-      try {
-        const res = await fetch("/api/predict", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        exibirResultado(data);
-      } catch (err) {
-        alert("Erro ao conectar com a API FastAPI.");
-        btn.innerText = "Gerar Diagnóstico IA ✨";
-        btn.disabled = false;
-      }
-    }
-
-    function exibirResultado(data) {
-      document.getElementById("quiz-form").classList.add("hidden");
-      document.getElementById("progress-container").classList.add("hidden");
-      document.getElementById("result-section").classList.remove("hidden");
-
-      const banner = document.getElementById("result-banner");
-      const title = document.getElementById("result-title");
-      const desc = document.getElementById("result-desc");
-
-      const configs = {
-        "Beneficial": {
-          classe: "bg-emerald-500/10 border-emerald-500/30 text-emerald-300",
-          titulo: "Impacto Benéfico (Saudável)",
-          texto: "Seus hábitos digitais estão equilibrados com sua rotina de sono, bem-estar emocional e rendimento acadêmico."
-        },
-        "Neutral": {
-          classe: "bg-amber-500/10 border-amber-500/30 text-amber-300",
-          titulo: "Impacto Neutro (Zona de Atenção)",
-          texto: "Há sinais moderados de sobrecarga ou tempo de tela elevado. Pequenos ajustes no sono e pausas digitais podem prevenir queda de rendimento."
-        },
-        "Negative": {
-          classe: "bg-rose-500/10 border-rose-500/30 text-rose-300",
-          titulo: "Impacto Negativo (Alerta de Risco)",
-          texto: "O padrão combinado de tempo de tela, estresse percebido e sono indica prejuízo significativo ao bem-estar e ao desempenho acadêmico."
-        }
-      };
-
-      const cfg = configs[data.impacto] || configs["Neutral"];
-      banner.className = `p-6 rounded-2xl border text-center ${cfg.classe}`;
-      title.innerText = cfg.titulo;
-      desc.innerText = cfg.texto;
-
-      document.getElementById("score-who5").innerText = data.indices_calculados.who5_score;
-      document.getElementById("score-pss10").innerText = data.indices_calculados.pss10_score;
-
-      const probBars = document.getElementById("prob-bars");
-      const labelsPt = { "Beneficial": "Benéfico", "Neutral": "Neutro", "Negative": "Negativo" };
-      const cores = { "Beneficial": "bg-emerald-500", "Neutral": "bg-amber-500", "Negative": "bg-rose-500" };
-
-      probBars.innerHTML = "";
-      Object.entries(data.probabilidades).forEach(([classe, pct]) => {
-        probBars.innerHTML += `
-          <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
-              <span class="text-slate-300">${labelsPt[classe] || classe}</span>
-              <span class="text-slate-400">${pct}%</span>
+    function montarQuestionarios() {
+      const who5Div = document.getElementById("who5-container");
+      PERGUNTAS_WHO5.forEach((p) => {
+        who5Div.innerHTML += `
+          <div class="row-item">
+            <div class="row-label">${p}<span class="req">*</span></div>
+            <div class="row-control">
+              <select class="who5-q" onchange="calcularWHO5()" required>
+                <option value="" selected disabled>Selecione...</option>
+                <option value="0">0 — Nunca</option>
+                <option value="1">1 — De vez em quando</option>
+                <option value="2">2 — Menos da metade do tempo</option>
+                <option value="3">3 — Mais da metade do tempo</option>
+                <option value="4">4 — A maior parte do tempo</option>
+                <option value="5">5 — O tempo todo</option>
+              </select>
             </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full ${cores[classe] || 'bg-indigo-500'} transition-all duration-700" style="width: ${pct}%"></div>
+          </div>`;
+      });
+
+      const pssDiv = document.getElementById("pss10-container");
+      PERGUNTAS_PSS10.forEach((item) => {
+        pssDiv.innerHTML += `
+          <div class="row-item">
+            <div class="row-label">${item.texto}<span class="req">*</span></div>
+            <div class="row-control">
+              <select class="pss10-q" data-inv="${item.inv}" onchange="calcularPSS10()" required>
+                <option value="" selected disabled>Selecione...</option>
+                <option value="0">0 — Nunca</option>
+                <option value="1">1 — Quase nunca</option>
+                <option value="2">2 — Às vezes</option>
+                <option value="3">3 — Frequentemente</option>
+                <option value="4">4 — Muito frequentemente</option>
+              </select>
             </div>
           </div>`;
       });
     }
+
+    function calcularWHO5() {
+      const selects = document.querySelectorAll(".who5-q");
+      let soma = 0;
+      let completo = true;
+      selects.forEach(s => {
+        if (s.value === "") {
+          completo = false;
+        } else {
+          soma += parseInt(s.value, 10);
+        }
+      });
+      if (!completo) {
+        document.getElementById("Mental_Health_Index").value = "";
+        document.getElementById("who5_display").textContent = "—";
+        return;
+      }
+      const indice = soma * 4;
+      document.getElementById("Mental_Health_Index").value = indice;
+      document.getElementById("who5_display").textContent = indice;
+    }
+
+    function calcularPSS10() {
+      const selects = document.querySelectorAll(".pss10-q");
+      let soma = 0;
+      let completo = true;
+      selects.forEach(s => {
+        if (s.value === "") {
+          completo = false;
+        } else {
+          const val = parseInt(s.value, 10);
+          const inv = s.dataset.inv === "true";
+          soma += inv ? (4 - val) : val;
+        }
+      });
+      if (!completo) {
+        document.getElementById("Perceived_Stress_Score").value = "";
+        document.getElementById("pss10_display").textContent = "—";
+        return;
+      }
+      document.getElementById("Perceived_Stress_Score").value = soma;
+      document.getElementById("pss10_display").textContent = soma;
+    }
+
+    function converterGPA() {
+      const raw = document.getElementById("nota_br").value;
+      if (raw === "") {
+        document.getElementById("Academic_Performance_GPA").value = "";
+        document.getElementById("gpa_preview").textContent = "—";
+        return;
+      }
+      const nota = parseFloat(raw);
+      if (isNaN(nota)) return;
+      const gpa = Math.min(4.0, Math.max(0.0, (nota / 10.0) * 4.0));
+      document.getElementById("Academic_Performance_GPA").value = gpa.toFixed(2);
+      document.getElementById("gpa_preview").textContent = gpa.toFixed(2);
+    }
+
+    async function carregarMeta() {
+      try {
+        const resp = await fetch("/meta");
+        if (!resp.ok) return;
+        const meta = await resp.json();
+        const f1 = meta.teste?.f1_macro ?? meta.cv;
+        const rec = meta.teste?.recall_negative ?? "-";
+        document.getElementById("badge-meta").textContent =
+          `Modelo ativo: ${meta.versao} | F1-Macro Teste: ${f1} | Recall Classe Crítica: ${rec}`;
+      } catch (e) {
+        document.getElementById("badge-meta").textContent = "Modelo ativo: gb-v1";
+      }
+    }
+
+    function ocultarResultado() {
+      document.getElementById("resultado").style.display = "none";
+      document.getElementById("erro-box").style.display = "none";
+    }
+
+    const formulario = document.getElementById("form-predicao");
+    formulario.addEventListener("input", ocultarResultado);
+    formulario.addEventListener("change", ocultarResultado);
+
+    formulario.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const erroBox = document.getElementById("erro-box");
+      erroBox.style.display = "none";
+
+      const payload = {
+        Daily_Usage_Hours: parseFloat(document.getElementById("Daily_Usage_Hours").value),
+        Mental_Health_Index: parseFloat(document.getElementById("Mental_Health_Index").value),
+        Perceived_Stress_Score: parseFloat(document.getElementById("Perceived_Stress_Score").value),
+        Academic_Performance_GPA: parseFloat(document.getElementById("Academic_Performance_GPA").value),
+        Sleep_Duration_Hours: parseFloat(document.getElementById("Sleep_Duration_Hours").value),
+        Sleep_Quality_Score: parseInt(document.getElementById("Sleep_Quality_Score").value, 10),
+        Primary_Platform: document.getElementById("Primary_Platform").value
+      };
+
+      try {
+        const resp = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          erroBox.textContent = "Erro de validação (HTTP " + resp.status + "): " + JSON.stringify(data.detail);
+          erroBox.style.display = "block";
+          return;
+        }
+
+        const banner = document.getElementById("res-banner");
+        banner.className = "res-header res-" + (data.orientacao.cor || "success");
+        document.getElementById("res-titulo").textContent =
+          `${data.orientacao.titulo} (${data.impacto_previsto})`;
+        document.getElementById("res-descricao").textContent = data.orientacao.descricao;
+
+        const barras = document.getElementById("barras-prob");
+        barras.innerHTML = "";
+        ["Beneficial", "Neutral", "Negative"].forEach(cls => {
+          const prob = (data.probabilidades[cls] || 0) * 100;
+          barras.innerHTML += `
+            <div class="bar-wrap">
+              <div class="bar-label"><span>${cls}</span><span>${prob.toFixed(1)}%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${prob}%"></div></div>
+            </div>`;
+        });
+
+        document.getElementById("resultado").style.display = "block";
+        document.getElementById("resultado").scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        erroBox.textContent = "Falha de conexão com a API: " + err.message;
+        erroBox.style.display = "block";
+      }
+    });
+
+    montarQuestionarios();
+    carregarMeta();
   </script>
 </body>
 </html>
