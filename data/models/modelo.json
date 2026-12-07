@@ -1,28 +1,51 @@
 {
-    "modelo_vencedor": "GradientBoostingClassifier",
-    "melhores_hiperparametros": {
-        "modelo__learning_rate": 0.1,
-        "modelo__max_depth": 3,
-        "modelo__n_estimators": 100
+    "versao": "gb-v1",
+    "metrica": "f1_macro",
+    "cv": 0.9527,
+    "teste": {
+        "f1_macro": 0.9474,
+        "recall_negative": 0.94
     },
-    "metrica_principal": "f1_macro",
-    "f1_macro_validacao_cv": 0.9527,
-    "f1_macro_teste": 0.9474,
-    "features_numericas": [
-        "Daily_Usage_Hours",
-        "Mental_Health_Index",
-        "Perceived_Stress_Score",
-        "Academic_Performance_GPA",
-        "Sleep_Duration_Hours",
-        "Sleep_Quality_Score"
-    ],
-    "features_categoricas": [
-        "Primary_Platform"
-    ],
     "classes": [
         "Beneficial",
         "Neutral",
         "Negative"
     ],
-    "data_treinamento": "2026-12-05 18:57:51"
+    "entradas": {
+        "Daily_Usage_Hours": {
+            "min": 0.0,
+            "max": 24.0
+        },
+        "Mental_Health_Index": {
+            "min": 0.0,
+            "max": 100.0
+        },
+        "Perceived_Stress_Score": {
+            "min": 0.0,
+            "max": 40.0
+        },
+        "Academic_Performance_GPA": {
+            "min": 0.0,
+            "max": 4.0
+        },
+        "Sleep_Duration_Hours": {
+            "min": 0.0,
+            "max": 24.0
+        },
+        "Sleep_Quality_Score": {
+            "min": 1,
+            "max": 5
+        },
+        "Primary_Platform": [
+            "Instagram",
+            "TikTok",
+            "YouTube",
+            "Twitter",
+            "LinkedIn",
+            "Facebook",
+            "WhatsApp",
+            "Snapchat"
+        ]
+    },
+    "sklearn": "1.9.1"
 }

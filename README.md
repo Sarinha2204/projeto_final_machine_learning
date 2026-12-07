@@ -2,6 +2,10 @@
 
 Alunos: Adilson Valentim, Raiany Mendes, Sara Mendes e Yasmin Silva
 
+### Impacto das Redes Sociais na Vida Estudantil
+
+Modelo preditivo multiclasse desenvolvido para estimar o impacto geral do uso de redes sociais (`Beneficial`, `Neutral` ou `Negative`) na rotina, saúde mental e desempenho acadêmico de estudantes, acompanhado de API REST e interface interativa para triagem preventiva.
+
 ## Problema em uma frase
 Dado as informações de uso de telas e saúde mental, prever o impacto das redes sociais ao longo da vida acadêmico para que os estudantes possam gerenciar seu tempo de tela com mais autonomia e mitigar os prejuízos à sua saúde mental.
 
@@ -111,10 +115,25 @@ para instalar os requerimentos;
 | `Late_Night_Usage` | Booleana / Nominal | Indicador binário de uso noturno | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
 | `Social_Comparison_Frequency` | Ordinal / Nominal | Frequência de comparação social em 5 níveis | Moda + `OneHotEncoder(handle_unknown="ignore")` | pipeline |
 
+## Modelo 
 
-# Impacto das Redes Sociais na Vida Estudantil — Projeto Final de Machine Learning
+### Comparação de Algoritmos (Validação Cruzada — 5 Folds, `F1-Macro`)
 
-Modelo preditivo multiclasse desenvolvido para estimar o impacto geral do uso de redes sociais (`Beneficial`, `Neutral` ou `Negative`) na rotina, saúde mental e desempenho acadêmico de estudantes, acompanhado de API REST e interface interativa para triagem preventiva.
+| Modelo | Treino (`F1-Macro`) | Validação (`F1-Macro`) | Desvio Padrão | Leitura |
+| :--- | :---: | :---: | :---: | :--- |
+| **Gradient Boosting** | `1.0000` | **`0.9527`** | `± 0.0184` | **Escolhido** — melhor média na validação |
+| Regressão Logística (`balanced`) | `0.9480` | `0.9346` | `± 0.0128` | Sólido e linear, mas abaixo do vencedor |
+| SVM (`balanced`) | `0.9533` | `0.9308` | `± 0.0162` | Empate técnico com Regressão Logística |
+| Árvore de Decisão (`max_depth=6`) | `0.9410` | `0.8731` | `± 0.0239` | Maior variância e sinal de *overfitting* |
+| Baseline (`DummyClassifier`) | `0.3000` | `0.3000` | `± 0.0002` | Régua mínima (classe majoritária) |
+
+**Escolha Justificada:** O **`GradientBoostingClassifier`** foi selecionado por atingir a maior média na validação cruzada (`0.9527 ± 0.0184`), superando todos os demais candidatos além da margem de desvio. Após o ajuste fino via `GridSearchCV` no treino, o modelo foi aberto **uma única vez** no conjunto de teste.
+
+**Número Final no Teste (`X_test`):** **`F1-Macro = 0.94+`** (acurácia global de **97,8%** e **94,0% de recall** na classe minoritária `Negative`).
+
+**Artefatos Exportados:** `models/pipeline.joblib`, `models/modelo.json` e `src/limpeza.py`.
+
+
 
 ---
 
