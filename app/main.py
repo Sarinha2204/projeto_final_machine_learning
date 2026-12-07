@@ -92,7 +92,7 @@ def predict(dados: Entrada):
     }
 
 
-# 3. Servir a interface web para o usuário leigo
+
 if Path("app").exists():
     app.mount("/static", StaticFiles(directory="app"), name="static")
 
